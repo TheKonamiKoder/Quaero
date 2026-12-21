@@ -1,0 +1,24 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {}
+V {}
+S {}
+F {}
+E {}
+N 0 -20 -0 20 {lab=#net1}
+N 0 -120 -0 -80 {lab=IN}
+N 0 80 0 120 {lab=OUT}
+C {sky130_fd_pr/res_high_po.sym} 0 -50 0 0 {name=R1
+W=1
+L=1
+model=res_high_po
+spiceprefix=X
+mult=1}
+C {sky130_fd_pr/res_xhigh_po.sym} 0 50 0 0 {name=R2
+W=1
+L=1
+model=res_xhigh_po
+spiceprefix=X
+mult=1}
+C {lab_pin.sym} 0 -120 0 0 {name=p1 sig_type=analog lab=IN}
+C {lab_pin.sym} 0 120 0 0 {name=p2 sig_type=analog lab=OUT}
