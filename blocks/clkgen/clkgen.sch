@@ -34,3 +34,5 @@ C {iopin.sym} -400 -30 0 1 {name=p5 lab=IB_REF}
 C {iopin.sym} -400 0 0 1 {name=p6 lab=IB_OSC}
 C {ipin.sym} -400 30 0 0 {name=p7 lab=EN}
 C {ipin.sym} -400 60 0 0 {name=p8 lab=RANGE[1:0]}
+C {lab_pin.sym} -150 -20 0 0 {name=l13 sig_type=std_logic lab=TRIM[6:0]}
+C {ipin.sym} -400 90 0 0 {name=p9 lab=TRIM[6:0]}

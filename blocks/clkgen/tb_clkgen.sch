@@ -41,6 +41,15 @@ C {gnd.sym} -380 50 0 0 {name=g8 lab=0}
 C {sky130_fd_pr/corner.sym} -620 130 0 0 {name=CORNER only_toplevel=true corner=tt}
 C {code_shown.sym} -440 130 0 0 {name=SIM only_toplevel=true value="
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice
+* The trim code is one voltage (42 V = code 42). These lines split it into 7 bits.
+VCODE code 0 42
+B0 TRIM[0] 0 V = 3.3*(floor((v(code)+0.5)/1)  - 2*floor((v(code)+0.5)/2))
+B1 TRIM[1] 0 V = 3.3*(floor((v(code)+0.5)/2)  - 2*floor((v(code)+0.5)/4))
+B2 TRIM[2] 0 V = 3.3*(floor((v(code)+0.5)/4)  - 2*floor((v(code)+0.5)/8))
+B3 TRIM[3] 0 V = 3.3*(floor((v(code)+0.5)/8)  - 2*floor((v(code)+0.5)/16))
+B4 TRIM[4] 0 V = 3.3*(floor((v(code)+0.5)/16) - 2*floor((v(code)+0.5)/32))
+B5 TRIM[5] 0 V = 3.3*(floor((v(code)+0.5)/32) - 2*floor((v(code)+0.5)/64))
+B6 TRIM[6] 0 V = 3.3*(floor((v(code)+0.5)/64) - 2*floor((v(code)+0.5)/128))
 .control
 save v(clk) v(x1.ichg) i(VDD)
 foreach vdd 3.0 3.3 3.6
@@ -81,3 +90,4 @@ foreach vdd 3.0 3.3 3.6
 end
 .endc
 "}
+C {lab_pin.sym} -120 60 0 0 {name=l15 sig_type=std_logic lab=TRIM[6:0]}
