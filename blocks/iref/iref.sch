@@ -10,16 +10,12 @@ N -90 260 -50 260 {lab=AVSS}
 N -90 260 -90 450 {lab=AVSS}
 N 0 -40 0 -0 {lab=#net1}
 N -120 -70 -40 -70 {lab=#net2}
-N -200 -70 -120 -70 {lab=#net2}
-N -200 -10 -200 30 {lab=0}
-N -240 -20 -240 30 {lab=#net1}
-N -240 30 -240 50 {lab=#net1}
-N -240 50 -240 110 {lab=#net1}
-N -240 110 -0 110 {lab=#net1}
+N -180 -70 -120 -70 {lab=#net2}
+N -360 110 0 110 {lab=#net1}
 N -90 450 -0 450 {lab=AVSS}
 N 80 450 80 490 {lab=AVSS}
 N -0 -0 -0 110 {lab=#net1}
-N -320 -60 -240 -60 {lab=VREF}
+N -400 -90 -340 -90 {lab=VREF}
 N 0 -180 0 -100 {lab=#net3}
 N -40 -180 -0 -180 {lab=#net3}
 N -40 -210 -40 -180 {lab=#net3}
@@ -43,9 +39,14 @@ N 200 -320 280 -320 {lab=AVDD}
 N 80 30 80 270 {lab=AVSS}
 N 80 270 80 450 {lab=AVSS}
 N -0 450 80 450 {lab=AVSS}
+N -360 -50 -340 -50 {}
+N -360 -50 -360 110 {}
+N -240 -190 -240 -150 {}
+N -180 -130 -180 -70 {}
+N -240 10 -240 50 {}
 C {iopin.sym} 280 -360 0 0 {name=p2 lab=AVDD}
 C {iopin.sym} 80 490 0 0 {name=p3 lab=AVSS}
-C {/foss/designs/Quaero/blocks/120kres_comp/120kres_comp.sym} 0 260 1 0 {name=x1}
+C {120kres_comp/120kres_comp.sym} 0 260 1 0 {name=x1}
 C {sky130_fd_pr/nfet_g5v0d10v5.sym} -20 -70 0 0 {name=M1
 W=5
 L=1
@@ -60,8 +61,6 @@ sa=0 sb=0 sd=0
 model=nfet_g5v0d10v5
 spiceprefix=X
 }
-C {vcvs.sym} -200 -40 0 0 {name=E1 value=1e8}
-C {gnd.sym} -200 30 0 0 {name=l1 lab=0}
 C {sky130_fd_pr/pfet_g5v0d10v5.sym} -20 -210 0 0 {name=M2
 W=4
 L=2
@@ -91,4 +90,18 @@ model=pfet_g5v0d10v5
 spiceprefix=X
 }
 C {iopin.sym} 360 -140 0 0 {name=p4 lab=IOUT}
-C {iopin.sym} -320 -60 2 0 {name=p1 lab=VREF}
+C {iopin.sym} -400 -90 2 0 {name=p1 lab=VREF}
+C {amp/amp.sym} -260 -70 0 0 {name=xamp}
+C {lab_pin.sym} -280 -150 0 0 {name=l1 sig_type=std_logic lab=AVDD}
+C {lab_pin.sym} -280 10 0 0 {name=l2 sig_type=std_logic lab=AVSS}
+C {iopin.sym} -240 50 1 0 {name=p5 lab=IBIAS}
+C {sky130_fd_pr/cap_mim_m3_1.sym} -210 -190 3 0 {name=Cc model=cap_mim_m3_1 W=22.2 L=22.2 MF=1 spiceprefix=X}
+C {sky130_fd_pr/res_xhigh_po_1p41.sym} -180 -160 0 1 {name=Rz
+L=8.3
+model=res_xhigh_po_1p41
+spiceprefix=X
+mult=1}
+C {lab_pin.sym} -160 -160 0 1 {name=l3 sig_type=std_logic lab=AVSS}
+T {xamp holds the top of R at VREF, so the current is VREF / 120k = 10 uA.
+Cc = 1 pF and Rz = 12k keep that loop stable.
+IBIAS: pull 1 uA out of this pin.} -640 -330 0 0 0.3 0.3 {}

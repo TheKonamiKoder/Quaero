@@ -14,7 +14,7 @@ N 0 -70 0 -60 {lab=#net2}
 N 150 -0 230 0 {lab=IOUT}
 N 230 100 230 140 {lab=0}
 N 230 -0 230 40 {lab=IOUT}
-C {iref.sym} 0 0 0 0 {name=x1}
+C {iref/iref.sym} 0 0 0 0 {name=x1}
 C {gnd.sym} 0 100 0 0 {name=l1 lab=0}
 C {vsource.sym} -230 30 0 0 {name=V1 value=1.2 savecurrent=false}
 C {gnd.sym} -230 100 0 0 {name=l2 lab=0}
@@ -30,3 +30,7 @@ C {code_shown.sym} 350 -130 0 0 {name=s1 only_toplevel=false value=".lib "$PDK_R
 	plot i(V3) title \\"IOUT against AVDD\\" xlabel \\"AVDD\\" ylabel \\"IOUT\\" 
 .endc"}
 C {vsource.sym} 230 70 0 0 {name=V3 value=0 savecurrent=false}
+N 60 60 60 100 {lab=IBIAS}
+C {isource.sym} 60 130 0 0 {name=I1 value=1u}
+C {gnd.sym} 60 160 0 0 {name=l5 lab=0}
+C {lab_pin.sym} 60 80 0 1 {name=p2 sig_type=std_logic lab=IBIAS}
