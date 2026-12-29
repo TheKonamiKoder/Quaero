@@ -35,4 +35,4 @@ C {code_shown.sym} 100 -280 0 0 {name=s1 only_toplevel=false value=".lib "$PDK_R
 C {gnd.sym} -80 -250 0 0 {name=l3 lab=0}
 C {gnd.sym} -130 40 0 0 {name=l4 lab=0}
 C {lab_pin.sym} -80 -170 0 0 {name=p1 sig_type=std_logic lab=VIN}
-C {120kres_comp.sym} 0 0 1 0 {name=x1}
+C {120kres_comp/120kres_comp.sym} 0 0 1 0 {name=x1}
