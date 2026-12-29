@@ -83,7 +83,7 @@ C {devices/lab_pin.sym} 920 -60 0 0 {name=l33 sig_type=std_logic lab=q}
 C {devices/lab_pin.sym} 920 -20 0 0 {name=l34 sig_type=std_logic lab=en}
 C {devices/lab_pin.sym} 1040 -40 0 1 {name=l35 sig_type=std_logic lab=rst1}
 C {sky130_stdcells/nand2_1.sym} 980 400 0 0 {name=xg2 VGND=avss VNB=avss VPB=avdd VPWR=avdd prefix=sky130_fd_sc_hvl__ }
-C {devices/lab_pin.sym} 920 380 0 0 {name=l36 sig_type=std_logic lab=qb}
+C {devices/lab_pin.sym} 920 380 0 0 {name=l36 sig_type=std_logic lab=rst1}
 C {devices/lab_pin.sym} 920 420 0 0 {name=l37 sig_type=std_logic lab=en}
 C {devices/lab_pin.sym} 1040 400 0 1 {name=l38 sig_type=std_logic lab=rst2}
 C {sky130_stdcells/nand2_1.sym} 980 130 0 0 {name=xd2 VGND=avss VNB=avss VPB=avdd VPWR=avdd prefix=sky130_fd_sc_hvl__ }
@@ -114,3 +114,14 @@ T {Latch} 640 -140 0 0 0.3 0.3 {}
 T {Switch drivers} 930 -120 0 0 0.3 0.3 {}
 T {Range decoder} 930 45 0 0 0.3 0.3 {}
 T {Pins} -340 -250 0 0 0.3 0.3 {}
+T {rst2 is made from rst1, not from qb: the two ramps can then never charge at the same time,
+which would stop the clock for good.} 880 450 0 0 0.25 0.25 {}
+C {sky130_fd_pr/pfet3_g5v0d10v5.sym} 580 -130 0 0 {name=MP3 W=1 L=0.5 body=avdd nf=1 mult=1 model=pfet_g5v0d10v5 spiceprefix=X}
+N 600 -100 600 -80 {}
+C {devices/lab_pin.sym} 600 -160 0 1 {name=l55 sig_type=std_logic lab=avdd}
+C {devices/lab_pin.sym} 560 -130 0 0 {name=l56 sig_type=std_logic lab=en}
+C {sky130_fd_pr/pfet3_g5v0d10v5.sym} 580 310 0 0 {name=MP4 W=1 L=0.5 body=avdd nf=1 mult=1 model=pfet_g5v0d10v5 spiceprefix=X}
+N 600 340 600 360 {}
+C {devices/lab_pin.sym} 600 280 0 1 {name=l57 sig_type=std_logic lab=avdd}
+C {devices/lab_pin.sym} 560 310 0 0 {name=l58 sig_type=std_logic lab=en}
+T {MP3 and MP4 hold t1b and t2b high while en = 0. Otherwise they float and the latch wastes current.} 640 -150 0 0 0.25 0.25 {}
