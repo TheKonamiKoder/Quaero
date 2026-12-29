@@ -54,3 +54,4 @@ B6 TRIM[6] 0 V = 3.3*(floor((v(code)+0.5)/64) - 2*floor((v(code)+0.5)/128))
 	meas dc i_code127 find i(V3) at=127
 	plot i(V3) title \\"IOUT against trim code\\" xlabel \\"code\\" ylabel \\"IOUT\\"
 .endc"}
+C {gnd.sym} -150 20 1 0 {name=l6 lab=0}
