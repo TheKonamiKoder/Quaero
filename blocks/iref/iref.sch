@@ -9,7 +9,7 @@ T {xamp holds the top of R at VREF, so the current in M1 is VREF / 120k = 10 uA.
 Cc = 1 pF and Rz = 12k keep that loop stable.
 The trim DAC copies the 10 uA to IOUT, scaled by TRIM.
 IBIAS: pull 1 uA out of this pin.
-M4 pulls the gate of M1 low when ENB is high, which stops the current.} -640 -370 0 0 0.3 0.3 {}
+M4 pulls the gate of M1 low when ENB is high, which stops the current.} -640 -410 0 0 0.3 0.3 {}
 N 0 410 0 450 {lab=AVSS}
 N -90 260 -50 260 {lab=AVSS}
 N -90 260 -90 450 {lab=AVSS}
@@ -68,5 +68,6 @@ mult=1}
 C {lab_pin.sym} -160 -160 0 0 {name=l3 sig_type=std_logic lab=AVSS}
 N -80 -70 -80 -40 {}
 C {sky130_fd_pr/nfet3_g5v0d10v5.sym} -100 -10 0 0 {name=M4 W=2 L=0.5 body=AVSS nf=1 mult=1 model=nfet_g5v0d10v5 spiceprefix=X}
-C {lab_pin.sym} -80 20 0 1 {name=l5 sig_type=std_logic lab=AVSS}
+N -80 20 -80 40 {}
+C {lab_pin.sym} -80 40 0 1 {name=l5 sig_type=std_logic lab=AVSS}
 C {ipin.sym} -120 -10 0 0 {name=p7 lab=ENB}

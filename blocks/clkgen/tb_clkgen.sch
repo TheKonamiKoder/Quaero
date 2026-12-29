@@ -42,12 +42,12 @@ C {gnd.sym} -320 50 0 0 {name=g8 lab=0}
 C {capa.sym} 380 -10 0 0 {name=CL1 m=1 value=100f}
 C {lab_pin.sym} 380 -40 0 0 {name=l17 sig_type=std_logic lab=CLK}
 C {gnd.sym} 380 20 0 0 {name=g9 lab=0}
-C {capa.sym} 480 -10 0 0 {name=CL2 m=1 value=1p}
-C {lab_pin.sym} 480 -40 0 0 {name=l18 sig_type=std_logic lab=CLK_PAD}
-C {gnd.sym} 480 20 0 0 {name=g10 lab=0}
-C {capa.sym} 580 -10 0 0 {name=CL3 m=1 value=100f}
-C {lab_pin.sym} 580 -40 0 0 {name=l19 sig_type=std_logic lab=CLK_DIV}
-C {gnd.sym} 580 20 0 0 {name=g11 lab=0}
+C {capa.sym} 520 -10 0 0 {name=CL2 m=1 value=1p}
+C {lab_pin.sym} 520 -40 0 0 {name=l18 sig_type=std_logic lab=CLK_PAD}
+C {gnd.sym} 520 20 0 0 {name=g10 lab=0}
+C {capa.sym} 660 -10 0 0 {name=CL3 m=1 value=100f}
+C {lab_pin.sym} 660 -40 0 0 {name=l19 sig_type=std_logic lab=CLK_DIV}
+C {gnd.sym} 660 20 0 0 {name=g11 lab=0}
 C {sky130_fd_pr/corner.sym} -620 140 0 0 {name=CORNER only_toplevel=true corner=tt}
 C {code_shown.sym} -440 140 0 0 {name=SIM only_toplevel=true value="
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice
@@ -63,6 +63,7 @@ B5 TRIM[5] 0 V = 1.8*(floor((v(code)+0.5)/32) - 2*floor((v(code)+0.5)/64))
 B6 TRIM[6] 0 V = 1.8*(floor((v(code)+0.5)/64) - 2*floor((v(code)+0.5)/128))
 * Start with the VREF capacitor already charged, so each run is short.
 .ic v(vref_mon)=1.2
+* CLK_DIV is tested in tb_div256. To watch it here, use steps of 0.2 ns or less, or the flip-flops miscount.
 .control
 save v(clk) v(clk_pad) v(clk_div) v(vref_mon) i(VDD) i(VDDD)
 

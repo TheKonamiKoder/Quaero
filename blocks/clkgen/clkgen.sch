@@ -43,18 +43,18 @@ C {lab_pin.sym} 520 440 0 0 {name=l23 sig_type=std_logic lab=AVSS}
 C {iopin.sym} -520 -120 0 1 {name=p4 lab=AVDD}
 C {iopin.sym} -520 -90 0 1 {name=p5 lab=AVSS}
 C {ipin.sym} -520 320 0 0 {name=p6 lab=EN}
-C {ipin.sym} -520 380 0 0 {name=p7 lab=RANGE[1:0]}
-C {ipin.sym} -520 440 0 0 {name=p8 lab=TRIM[6:0]}
+C {ipin.sym} -520 400 0 0 {name=p7 lab=RANGE[1:0]}
+C {ipin.sym} -520 480 0 0 {name=p8 lab=TRIM[6:0]}
 N -520 320 -440 320 {}
-N -520 380 -440 380 {}
-N -520 440 -440 440 {}
+N -520 400 -440 400 {}
+N -520 480 -440 480 {}
 N -360 320 -200 320 {}
 C {levelshift/lsbuflv2hv_1.sym} -400 320 0 0 {name=xls1 LVPWR=DVDD VGND=AVSS VNB=AVSS VPB=AVDD VPWR=AVDD}
-C {levelshift/lsbuflv2hv_1.sym} -400 380 0 0 {name=xls2[1:0] LVPWR=DVDD VGND=AVSS VNB=AVSS VPB=AVDD VPWR=AVDD}
-C {levelshift/lsbuflv2hv_1.sym} -400 440 0 0 {name=xls3[6:0] LVPWR=DVDD VGND=AVSS VNB=AVSS VPB=AVDD VPWR=AVDD}
+C {levelshift/lsbuflv2hv_1.sym} -400 400 0 0 {name=xls2[1:0] LVPWR=DVDD VGND=AVSS VNB=AVSS VPB=AVDD VPWR=AVDD}
+C {levelshift/lsbuflv2hv_1.sym} -400 480 0 0 {name=xls3[6:0] LVPWR=DVDD VGND=AVSS VNB=AVSS VPB=AVDD VPWR=AVDD}
 C {lab_wire.sym} -280 320 0 0 {name=l24 sig_type=std_logic lab=EN_H}
-C {lab_pin.sym} -360 380 0 1 {name=l25 sig_type=std_logic lab=RANGE_H[1:0]}
-C {lab_pin.sym} -360 440 0 1 {name=l26 sig_type=std_logic lab=TRIM_H[6:0]}
+C {lab_pin.sym} -360 400 0 1 {name=l25 sig_type=std_logic lab=RANGE_H[1:0]}
+C {lab_pin.sym} -360 480 0 1 {name=l26 sig_type=std_logic lab=TRIM_H[6:0]}
 C {levelshift/lsbufhv2lv_1.sym} 640 30 0 0 {name=xls4 LVPWR=DVDD VGND=DVSS VNB=DVSS VPB=AVDD VPWR=AVDD}
 N 680 30 800 30 {}
 N 740 30 740 190 {}
