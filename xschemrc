@@ -1,2 +1,5 @@
 source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
 append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]/blocks
+# Use the ngspice models, not the default "combined" ones: ngspice drops the
+# temperature coefficient of xhigh_po there, so the 120k resistor drifts wrongly.
+set SKYWATER_MODELS $env(PDK_ROOT)/$env(PDK)/libs.tech/ngspice

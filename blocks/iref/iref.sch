@@ -41,8 +41,10 @@ N 80 270 80 450 {lab=AVSS}
 N -0 450 80 450 {lab=AVSS}
 N -360 -50 -340 -50 {}
 N -360 -50 -360 110 {}
-N -240 -190 -240 -150 {}
-N -180 -130 -180 -70 {}
+N -240 -170 -240 -150 {}
+N -240 -230 -140 -230 {}
+N -140 -230 -140 -190 {}
+N -140 -130 -140 -70 {}
 N -240 10 -240 50 {}
 C {iopin.sym} 280 -360 0 0 {name=p2 lab=AVDD}
 C {iopin.sym} 80 490 0 0 {name=p3 lab=AVSS}
@@ -95,13 +97,13 @@ C {amp/amp.sym} -260 -70 0 0 {name=xamp}
 C {lab_pin.sym} -280 -150 0 0 {name=l1 sig_type=std_logic lab=AVDD}
 C {lab_pin.sym} -280 10 0 0 {name=l2 sig_type=std_logic lab=AVSS}
 C {iopin.sym} -240 50 1 0 {name=p5 lab=IBIAS}
-C {sky130_fd_pr/cap_mim_m3_1.sym} -210 -190 3 0 {name=Cc model=cap_mim_m3_1 W=22.2 L=22.2 MF=1 spiceprefix=X}
-C {sky130_fd_pr/res_xhigh_po_1p41.sym} -180 -160 0 1 {name=Rz
+C {sky130_fd_pr/cap_mim_m3_1.sym} -240 -200 2 0 {name=Cc model=cap_mim_m3_1 W=22.2 L=22.2 MF=1 spiceprefix=X}
+C {sky130_fd_pr/res_xhigh_po_1p41.sym} -140 -160 0 0 {name=Rz
 L=8.3
 model=res_xhigh_po_1p41
 spiceprefix=X
 mult=1}
-C {lab_pin.sym} -160 -160 0 1 {name=l3 sig_type=std_logic lab=AVSS}
+C {lab_pin.sym} -160 -160 0 0 {name=l3 sig_type=std_logic lab=AVSS}
 T {xamp holds the top of R at VREF, so the current is VREF / 120k = 10 uA.
 Cc = 1 pF and Rz = 12k keep that loop stable.
 IBIAS: pull 1 uA out of this pin.} -640 -330 0 0 0.3 0.3 {}
