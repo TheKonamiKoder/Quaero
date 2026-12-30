@@ -5,7 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {1 uA goes into IBIAS. IB_REF pulls 1 uA, IB_OSC pulls 2 uA.} -80 -170 0 0 0.4 0.4 {}
 N 20 -90 20 -30 {lab=IBIAS}
 N -40 -60 20 -60 {lab=IBIAS}
 N -40 -60 -40 0 {lab=IBIAS}
@@ -25,3 +24,4 @@ C {iopin.sym} 20 -90 0 0 {name=p1 lab=IBIAS}
 C {iopin.sym} 220 -90 0 0 {name=p2 lab=IB_REF}
 C {iopin.sym} 420 -90 0 0 {name=p3 lab=IB_OSC}
 C {iopin.sym} -40 60 0 1 {name=p4 lab=AVSS}
+T {1 uA in, 1 uA and 2 uA out} -80 -170 0 0 0.4 0.4 {}

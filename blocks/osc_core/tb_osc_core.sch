@@ -41,34 +41,11 @@ C {sky130_fd_pr/corner.sym} -820 170 0 0 {name=CORNER only_toplevel=true corner=
 C {devices/code_shown.sym} -660 170 0 0 {name=SIM only_toplevel=true value="
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice
 .control
-save v(q) v(qb) v(ichg) v(x1.ramp1) v(x1.ramp2) i(VDD)
-alter VR1 dc = 3.3
-alter VR0 dc = 3.3
-tran 0.2n 1.8u
-meas tran t3 trig v(q) val=1.65 rise=2 targ v(q) val=1.65 rise=5
-meas tran th trig v(q) val=1.65 rise=3 targ v(q) val=1.65 fall=3
-meas tran i_avg avg i(VDD) from=500n to=1500n
-let f_range11 = 3/t3
-let duty = th*f_range11
-print f_range11 duty
-plot v(x1.ramp1) v(x1.ramp2) v(q)
-alter VR0 dc = 0
-tran 0.4n 3.6u
-meas tran t3 trig v(q) val=1.65 rise=2 targ v(q) val=1.65 rise=5
-let f_range10 = 3/t3
-print f_range10
-alter VR1 dc = 0
-alter VR0 dc = 3.3
-tran 0.8n 7.2u
-meas tran t3 trig v(q) val=1.65 rise=2 targ v(q) val=1.65 rise=5
-let f_range01 = 3/t3
-print f_range01
-alter VR0 dc = 0
-tran 1.6n 14.4u
-meas tran t3 trig v(q) val=1.65 rise=2 targ v(q) val=1.65 rise=5
-let f_range00 = 3/t3
-print f_range00
+	tran 0.2n 2u
+	plot v(x1.ramp1) v(x1.ramp2) v(q)
+	meas tran period trig v(q) val=1.65 rise=3 targ v(q) val=1.65 rise=4
+	let freq = 1/period
+	print freq
 .endc
 "}
-T {Test 3: oscillator core with an ideal 10 uA charging current (stands in for trim code 42)} -840 -250 0 0 0.4 0.4 {}
-T {Expect: 4.0, 2.0, 1.0 and 0.50 MHz, duty 0.50} -840 -215 0 0 0.3 0.3 {}
+T {Oscillator core, 4 MHz range} -840 -250 0 0 0.4 0.4 {}

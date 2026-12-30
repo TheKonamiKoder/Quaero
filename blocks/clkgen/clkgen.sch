@@ -5,8 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {clkgen: trimmable RC oscillator} -540 -240 0 0 0.6 0.6 {}
-T {EN = 0 turns MSW off, which cuts AVDD_SW, the supply of iref, osc_core and vref.} -540 220 0 0 0.3 0.3 {}
 N 150 0 320 0 {lab=ichg}
 N 520 30 600 30 {}
 N 680 30 860 30 {lab=CLK}
@@ -73,3 +71,5 @@ C {iopin.sym} -520 -30 0 1 {name=p9 lab=DVSS}
 C {ipin.sym} -520 320 0 0 {name=p10 lab=EN}
 C {ipin.sym} -520 400 0 0 {name=p11 lab=RANGE[1:0]}
 C {ipin.sym} -520 480 0 0 {name=p12 lab=TRIM[6:0]}
+T {clkgen} -540 -240 0 0 0.6 0.6 {}
+T {power switch} -60 215 0 0 0.3 0.3 {}

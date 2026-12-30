@@ -53,6 +53,5 @@ C {devices/iopin.sym} 300 -180 3 0 {name=p8 lab=comp}
 C {devices/iopin.sym} -280 -400 0 1 {name=p9 lab=avdd}
 C {devices/iopin.sym} -80 0 0 1 {name=p10 lab=avss}
 C {devices/iopin.sym} -280 -200 1 0 {name=p11 lab=ibias}
-T {Two-stage amplifier, AVDD = 3.3 V, all devices g5v0d10v5} -360 -520 0 0 0.5 0.5 {}
-T {ibias: pull 1 uA out of this pin.  Tail 5 uA, output stage 5 uA.} -360 -480 0 0 0.3 0.3 {}
-T {comp: 1 pF + 12 kOhm to out for the op-amp. Leave open for a comparator.} -360 -455 0 0 0.3 0.3 {}
+T {Two-stage amplifier} -360 -520 0 0 0.5 0.5 {}
+T {comp: 1 pF + 12k to out for the op-amp, open for the comparator} -360 -480 0 0 0.3 0.3 {}

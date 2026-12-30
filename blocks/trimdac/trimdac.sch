@@ -5,7 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {Trim DAC: 1, 2, 4 ... 64 more mirror transistors, each with a switch} -120 -160 0 0 0.5 0.5 {}
 N 20 -60 1220 -60 {lab=AVDD}
 N 20 160 1300 160 {lab=IOUT}
 N -120 0 -20 0 {lab=GATE}
@@ -66,3 +65,4 @@ C {iopin.sym} 20 -60 0 1 {name=p1 lab=AVDD}
 C {iopin.sym} -120 0 0 1 {name=p2 lab=GATE}
 C {iopin.sym} 1300 160 0 0 {name=p3 lab=IOUT}
 C {iopin.sym} 40 310 0 1 {name=p5 lab=AVSS}
+T {Trim DAC, 7 bits} -120 -160 0 0 0.5 0.5 {}

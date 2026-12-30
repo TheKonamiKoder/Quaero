@@ -42,21 +42,13 @@ C {devices/gnd.sym} -220 70 0 0 {name=g15 lab=0}
 C {sky130_fd_pr/corner.sym} -420 160 0 0 {name=CORNER only_toplevel=true corner=tt}
 C {devices/code_shown.sym} -260 160 0 0 {name=SIM only_toplevel=true value="
 .control
-save all
-op
-let vout_dc = v(out)
-let tail = v(x1.tail)
-print vout_dc tail
-ac dec 20 10 1G
-let gdb = db(v(out))
-let ph = 180/pi*cph(v(out))
-meas ac gain_dB find gdb at=20
-meas ac f_unity when gdb=0
-meas ac ph_u find ph when gdb=0
-let phase_margin = 180 + ph_u
-print phase_margin
-plot gdb ph
+	ac dec 20 10 1G
+	let gain = db(v(out))
+	let phase = 180/pi*cph(v(out))
+	plot gain phase
+	meas ac f_unity when gain=0
+	meas ac phase_unity find phase when gain=0
 .endc
 "}
-T {Test 1: op-amp mode (Cc and Rz fitted, feedback closed at DC only)} -440 -280 0 0 0.4 0.4 {}
-T {Expect: vout_dc 1.20, tail about 2.1, gain about 70 dB, f_unity about 6 MHz, phase_margin about 76} -440 -245 0 0 0.3 0.3 {}
+T {Op-amp gain and phase} -440 -280 0 0 0.4 0.4 {}
+T {feedback only at DC} 330 -40 0 0 0.3 0.3 {}

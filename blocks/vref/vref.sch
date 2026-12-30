@@ -5,7 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {VREF = AVDD x 4/11 = 1.2 V at 3.3 V} -80 -230 0 0 0.4 0.4 {}
 N 20 -170 20 -130 {lab=AVDD}
 N 20 -70 20 30 {lab=VREF}
 N 20 90 20 140 {lab=AVSS}
@@ -29,3 +28,4 @@ C {iopin.sym} 20 140 0 0 {name=p2 lab=AVSS}
 C {iopin.sym} 320 -20 0 0 {name=p3 lab=VREF}
 C {lab_pin.sym} 0 -100 0 0 {name=l1 lab=AVSS}
 C {lab_pin.sym} 0 60 0 0 {name=l2 lab=AVSS}
+T {VREF = 3.3 V x 600k / 1650k = 1.2 V} -80 -230 0 0 0.4 0.4 {}

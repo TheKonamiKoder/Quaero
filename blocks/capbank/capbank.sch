@@ -33,6 +33,5 @@ N 660 -30 660 0 {}
 C {devices/ipin.sym} 620 -60 0 0 {name=p6 lab=s0}
 C {devices/iopin.sym} -80 -240 0 1 {name=p7 lab=cap}
 C {devices/iopin.sym} -80 0 0 1 {name=p8 lab=avss}
-T {Range capacitor bank (one per side)} -120 -380 0 0 0.5 0.5 {}
-T {4 MHz: C0 only     2 MHz: + C1     1 MHz: + C2     0.5 MHz: + C3} -120 -340 0 0 0.3 0.3 {}
-T {C0 = 0.93 pF (shrunk to allow for comparator delay). C1, C2, C3 = 1.04, 2.08, 4.16 pF.} -120 -315 0 0 0.3 0.3 {}
+T {Capacitor bank} -120 -380 0 0 0.5 0.5 {}
+T {4 MHz: C0     2 MHz: + C1     1 MHz: + C2     0.5 MHz: + C3} -120 -340 0 0 0.3 0.3 {}

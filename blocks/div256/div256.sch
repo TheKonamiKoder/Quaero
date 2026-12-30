@@ -5,7 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {Divide by 256: eight flip-flops in a row, each one halves the frequency} -200 -190 0 0 0.5 0.5 {}
 C {sky130_stdcells/dfrbp_1.sym} 0 0 0 0 {name=xff1 VGND=DVSS VNB=DVSS VPB=DVDD VPWR=DVDD prefix=sky130_fd_sc_hd__ }
 C {lab_pin.sym} -90 0 0 0 {name=ld1 sig_type=std_logic lab=n1}
 C {lab_pin.sym} 90 0 0 1 {name=lq1 sig_type=std_logic lab=n1}
@@ -51,3 +50,4 @@ C {opin.sym} 1050 140 0 0 {name=p2 lab=OUT}
 C {ipin.sym} -90 260 0 0 {name=p3 lab=RESET_B}
 C {iopin.sym} 60 260 0 0 {name=p4 lab=DVDD}
 C {iopin.sym} 180 260 0 0 {name=p5 lab=DVSS}
+T {Divide by 256, each flip-flop divides by 2} -200 -190 0 0 0.5 0.5 {}

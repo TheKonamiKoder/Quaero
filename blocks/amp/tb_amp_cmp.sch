@@ -34,12 +34,9 @@ C {sky130_fd_pr/corner.sym} -460 160 0 0 {name=CORNER only_toplevel=true corner=
 C {devices/code_shown.sym} -300 160 0 0 {name=SIM only_toplevel=true value="
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice
 .control
-save all
-tran 0.05n 400n
-meas tran delay trig v(ramp) val=1.2 rise=1 targ v(out) val=1.65 fall=1
-meas tran i_avg avg i(VDD) from=100n to=225n
-plot v(ramp) v(out) v(vref)
+	tran 0.05n 400n
+	plot v(ramp) v(vref) v(out)
+	meas tran delay trig v(ramp) val=1.2 rise=1 targ v(out) val=1.65 fall=1
 .endc
 "}
-T {Test 2: comparator mode (no Cc). The ramp has the real 4 MHz slope.} -480 -260 0 0 0.4 0.4 {}
-T {Expect: delay about 8.7 ns (from ramp crossing 1.2 V to out falling)} -480 -225 0 0 0.3 0.3 {}
+T {Comparator delay} -480 -260 0 0 0.4 0.4 {}

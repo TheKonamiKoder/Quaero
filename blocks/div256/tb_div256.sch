@@ -5,7 +5,6 @@ V {}
 S {}
 F {}
 E {}
-T {Divider test with a fast 200 MHz clock, so it finishes quickly. Expect ratio = 256} -420 -240 0 0 0.4 0.4 {}
 C {div256/div256.sym} 0 0 0 0 {name=x1}
 C {lab_pin.sym} -80 -20 0 0 {name=l1 sig_type=std_logic lab=CLK}
 C {lab_pin.sym} -80 20 0 0 {name=l2 sig_type=std_logic lab=RESET_B}
@@ -25,11 +24,11 @@ C {sky130_fd_pr/corner.sym} 180 -120 0 0 {name=CORNER only_toplevel=true corner=
 C {code_shown.sym} -200 140 0 0 {name=SIM only_toplevel=true value="
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
 .control
-save v(clk) v(out)
-tran 0.1n 2u
-meas tran tout trig v(out) val=0.9 rise=1 targ v(out) val=0.9 rise=2
-let ratio = tout/5n
-print ratio
-plot v(out)
+	tran 0.1n 1.4u
+	plot v(out)
+	meas tran t_out trig v(out) val=0.9 rise=1 targ v(out) val=0.9 rise=2
+	let ratio = t_out/5n
+	print ratio
 .endc
 "}
+T {Divider, 200 MHz clock to keep it quick} -420 -240 0 0 0.4 0.4 {}

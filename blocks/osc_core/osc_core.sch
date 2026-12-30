@@ -107,12 +107,9 @@ C {devices/ipin.sym} -320 -20 0 0 {name=p53 lab=r1}
 C {devices/ipin.sym} -320 10 0 0 {name=p54 lab=r0}
 C {devices/opin.sym} -320 40 0 0 {name=p55 lab=q}
 C {devices/opin.sym} -320 70 0 0 {name=p56 lab=qb}
-T {Oscillator core: two capacitors, two comparators, NAND latch, range select} -420 -380 0 0 0.5 0.5 {}
-T {q = 1: ramp1 rises, ramp2 is held at 0 V.   q = 0: the other way round.} -420 -340 0 0 0.3 0.3 {}
-T {ibias: pull 2 uA out (1 uA per comparator).   r1 r0 = 11: 4 MHz, 10: 2 MHz, 01: 1 MHz, 00: 0.5 MHz} -420 -315 0 0 0.3 0.3 {}
+T {Oscillator core} -420 -380 0 0 0.5 0.5 {}
+T {q = 1: ramp1 charges     q = 0: ramp2 charges} -420 -340 0 0 0.3 0.3 {}
+T {r1 r0:  11 = 4 MHz   10 = 2 MHz   01 = 1 MHz   00 = 0.5 MHz} -420 -315 0 0 0.3 0.3 {}
 T {Latch} 640 -140 0 0 0.3 0.3 {}
 T {Switch drivers} 930 -120 0 0 0.3 0.3 {}
 T {Range decoder} 930 45 0 0 0.3 0.3 {}
-T {Pins} -340 -250 0 0 0.3 0.3 {}
-T {rst2 comes from rst1, so the two
-ramps can never charge at once.} 900 460 0 0 0.25 0.25 {}
