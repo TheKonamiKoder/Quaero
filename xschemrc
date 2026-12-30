@@ -1,0 +1,5 @@
+source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+set blocks [file dirname [file normalize [info script]]]/blocks
+append XSCHEM_LIBRARY_PATH :$blocks:$blocks/iref:$blocks/120kres_comp
+# the default models get the 120k resistor wrong over temperature
+set SKYWATER_MODELS $env(PDK_ROOT)/$env(PDK)/libs.tech/ngspice

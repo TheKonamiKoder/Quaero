@@ -23,10 +23,17 @@ C {gnd.sym} -60 -100 0 0 {name=l3 lab=0}
 C {gnd.sym} 230 140 0 0 {name=l4 lab=0}
 C {lab_pin.sym} 230 0 2 0 {name=p1 sig_type=std_logic lab=IOUT}
 C {code_shown.sym} 350 -130 0 0 {name=s1 only_toplevel=false value=".lib "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice
 .control
-	dc V2 3.0 3.6 0.01
+	dc V2 3.0 3.6 0.05
 	
 	set nolegend
 	plot i(V3) title \\"IOUT against AVDD\\" xlabel \\"AVDD\\" ylabel \\"IOUT\\" 
 .endc"}
 C {vsource.sym} 230 70 0 0 {name=V3 value=0 savecurrent=false}
+N 60 60 60 100 {}
+C {isource.sym} 60 130 0 0 {name=I1 value=1u}
+C {gnd.sym} 60 160 0 0 {name=l5 lab=0}
+C {lab_pin.sym} 0 -100 0 1 {name=p2 sig_type=std_logic lab=AVDD}
+C {lab_pin.sym} -150 -20 0 0 {name=p3 sig_type=std_logic lab=0,AVDD,0,AVDD,0,AVDD,0}
+T {trim code 42} -290 -60 0 0 0.3 0.3 {}
