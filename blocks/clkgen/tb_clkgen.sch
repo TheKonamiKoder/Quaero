@@ -12,7 +12,7 @@ C {gnd.sym} 280 100 0 0 {name=g1 lab=0}
 C {gnd.sym} 360 100 0 0 {name=g2 lab=0}
 C {lab_pin.sym} 180 -40 0 0 {name=l3 lab=EN}
 C {lab_pin.sym} 180 -20 0 0 {name=l4 lab=RANGE[1:0]}
-C {lab_pin.sym} 180 0 0 0 {name=l5 lab=GND,DVDD,GND,DVDD,GND,DVDD,GND}
+C {lab_pin.sym} 180 0 0 0 {name=l5 lab=0,DVDD,0,DVDD,0,DVDD,0}
 C {lab_pin.sym} 180 40 0 0 {name=l6 lab=IBIAS}
 C {lab_pin.sym} 460 -40 0 1 {name=l7 lab=CLK}
 C {lab_pin.sym} 460 -20 0 1 {name=l8 lab=CLK_PAD}

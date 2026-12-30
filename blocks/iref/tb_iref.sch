@@ -35,5 +35,5 @@ N 60 60 60 100 {}
 C {isource.sym} 60 130 0 0 {name=I1 value=1u}
 C {gnd.sym} 60 160 0 0 {name=l5 lab=0}
 C {lab_pin.sym} 0 -100 0 1 {name=p2 sig_type=std_logic lab=AVDD}
-C {lab_pin.sym} -150 -20 0 0 {name=p3 sig_type=std_logic lab=GND,AVDD,GND,AVDD,GND,AVDD,GND}
+C {lab_pin.sym} -150 -20 0 0 {name=p3 sig_type=std_logic lab=0,AVDD,0,AVDD,0,AVDD,0}
 T {trim code 42} -290 -60 0 0 0.3 0.3 {}
