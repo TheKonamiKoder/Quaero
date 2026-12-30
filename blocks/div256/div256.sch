@@ -6,8 +6,6 @@ S {}
 F {}
 E {}
 T {Divide by 256: eight flip-flops in a row, each one halves the frequency} -200 -190 0 0 0.5 0.5 {}
-T {D is tied to Q_N, so every flip-flop toggles on each rising clock edge. 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = 256.
-RESET_B low holds them all at 0 while the block is off. All 1.8 V logic.} -200 -150 0 0 0.3 0.3 {}
 C {sky130_stdcells/dfrbp_1.sym} 0 0 0 0 {name=xff1 VGND=DVSS VNB=DVSS VPB=DVDD VPWR=DVDD prefix=sky130_fd_sc_hd__ }
 C {lab_pin.sym} -90 0 0 0 {name=ld1 sig_type=std_logic lab=n1}
 C {lab_pin.sym} 90 0 0 1 {name=lq1 sig_type=std_logic lab=n1}

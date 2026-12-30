@@ -114,15 +114,5 @@ T {Latch} 640 -140 0 0 0.3 0.3 {}
 T {Switch drivers} 930 -120 0 0 0.3 0.3 {}
 T {Range decoder} 930 45 0 0 0.3 0.3 {}
 T {Pins} -340 -250 0 0 0.3 0.3 {}
-C {sky130_fd_pr/pfet3_g5v0d10v5.sym} 580 -130 0 0 {name=MP3 W=1 L=0.5 body=avdd nf=1 mult=1 model=pfet_g5v0d10v5 spiceprefix=X}
-N 600 -100 600 -80 {}
-N 600 -190 600 -160 {}
-C {devices/lab_pin.sym} 600 -190 0 1 {name=l55 sig_type=std_logic lab=avdd}
-C {devices/lab_pin.sym} 560 -130 0 0 {name=l56 sig_type=std_logic lab=en}
-C {sky130_fd_pr/pfet3_g5v0d10v5.sym} 580 310 0 0 {name=MP4 W=1 L=0.5 body=avdd nf=1 mult=1 model=pfet_g5v0d10v5 spiceprefix=X}
-N 600 340 600 360 {}
-N 600 250 600 280 {}
-C {devices/lab_pin.sym} 600 250 0 1 {name=l57 sig_type=std_logic lab=avdd}
-C {devices/lab_pin.sym} 560 310 0 0 {name=l58 sig_type=std_logic lab=en}
-T {xg2 takes rst1, not qb. This way the two ramps can never charge at the same time, which would stop the clock for good.
-MP3 and MP4 hold t1b and t2b high while en = 0. Without them these nodes float and the latch wastes current.} -420 690 0 0 0.3 0.3 {}
+T {rst2 comes from rst1, so the two
+ramps can never charge at once.} 900 460 0 0 0.25 0.25 {}
